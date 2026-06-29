@@ -206,7 +206,8 @@
 		</div>
 
 		<script>
-			const PRIVACY_URL = "https://raw.githubusercontent.com/dStudios-735453/UniPlan_Releases/refs/heads/main/privacy.md";
+			const PRIVACY_URL =
+				"https://raw.githubusercontent.com/dStudios-735453/UniPlan_Releases/refs/heads/main/privacy.md";
 
 			async function loadPrivacy() {
 				const container = document.getElementById("content");
@@ -216,7 +217,8 @@
 					const markdown = await response.text();
 					container.innerHTML = marked.parse(markdown);
 				} catch (error) {
-					container.innerHTML = '<div class="error-state"><p>Failed to load privacy policy. Please try again later.</p></div>';
+					container.innerHTML =
+						'<div class="error-state"><p>Failed to load privacy policy. Please try again later.</p></div>';
 					console.error("Error loading privacy policy:", error);
 				}
 			}

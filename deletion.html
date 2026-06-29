@@ -206,7 +206,8 @@
 		</div>
 
 		<script>
-			const DELETION_URL = "https://raw.githubusercontent.com/dStudios-735453/UniPlan_Releases/refs/heads/main/deletion.md";
+			const DELETION_URL =
+				"https://raw.githubusercontent.com/dStudios-735453/UniPlan_Releases/refs/heads/main/deletion.md";
 
 			async function loadDeletionInfo() {
 				const container = document.getElementById("content");
@@ -216,7 +217,8 @@
 					const markdown = await response.text();
 					container.innerHTML = marked.parse(markdown);
 				} catch (error) {
-					container.innerHTML = '<div class="error-state"><p>Failed to load deletion information. Please try again later.</p></div>';
+					container.innerHTML =
+						'<div class="error-state"><p>Failed to load deletion information. Please try again later.</p></div>';
 					console.error("Error loading deletion information:", error);
 				}
 			}

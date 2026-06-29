@@ -224,7 +224,8 @@
 					const markdown = await response.text();
 					container.innerHTML = marked.parse(markdown);
 				} catch (error) {
-					container.innerHTML = '<div class="error-state"><p>Failed to load terms of service. Please try again later.</p></div>';
+					container.innerHTML =
+						'<div class="error-state"><p>Failed to load terms of service. Please try again later.</p></div>';
 					console.error("Error loading terms of service:", error);
 				}
 			}

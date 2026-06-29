@@ -151,11 +151,15 @@ function findAsset(patterns) {
 function updateDownloadUrls() {
 	const arch = currentArch;
 
-	downloadData.windows.packageManagers.find((p) => p.id === "exe").url = findAsset([new RegExp(`_${arch === "arm" ? "arm64" : "x64"}-setup\\.exe$`)]);
+	downloadData.windows.packageManagers.find((p) => p.id === "exe").url = findAsset([
+		new RegExp(`_${arch === "arm" ? "arm64" : "x64"}-setup\\.exe$`),
+	]);
 
 	downloadData.mac.packageManagers.find((p) => p.id === "dmg").url = findAsset([/_universal\.dmg$/, /\.dmg$/]);
 
-	downloadData.linux.packageManagers.find((p) => p.id === "appimage").url = findAsset([new RegExp(`_${arch === "arm" ? "aarch64" : "amd64"}\\.AppImage$`)]);
+	downloadData.linux.packageManagers.find((p) => p.id === "appimage").url = findAsset([
+		new RegExp(`_${arch === "arm" ? "aarch64" : "amd64"}\\.AppImage$`),
+	]);
 }
 
 function init() {
